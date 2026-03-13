@@ -1,5 +1,5 @@
 <?php
-require_once 'FacultyModel.php';
+require_once __DIR__ . '/FacultyModel.php';
 
 class FacultyController {
     private $model;
@@ -27,13 +27,15 @@ class FacultyController {
             } else {
                 $this->model->create($data);
             }
-            header("Location: index.php");
+            
+            header("Location: " . $_SERVER['PHP_SELF']);
             exit();
         }
 
         if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id'])) {
             $this->model->delete($_GET['id']);
-            header("Location: index.php");
+            
+            header("Location: " . $_SERVER['PHP_SELF']);
             exit();
         }
     }
